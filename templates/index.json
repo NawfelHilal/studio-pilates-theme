@@ -1,32 +1,37 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero": {
       "type": "sp-hero",
       "settings": {
-        "overlay": 35,
+        "overlay": 25,
         "height_desktop": 86,
         "height_mobile": 78,
         "alignment": "left",
-        "vertical": "bottom",
+        "vertical": "center",
         "eyebrow": "Pilates à domicile",
         "title": "Votre studio de Pilates, à la maison.",
         "heading_size": "h0",
         "subtitle": "<p>Découvrez une nouvelle façon de bouger, à votre rythme, avec nos essentiels de Pilates.</p>",
         "button_label_1": "Découvrir le kit",
-        "button_label_2": "Explorer la méthode",
-        "color_scheme": "scheme-3",
         "button_link_1": "shopify://products/kit-pilates-essentiel",
-        "button_link_2": "shopify://pages/notre-methode"
+        "button_label_2": "Explorer la méthode",
+        "button_link_2": "shopify://pages/notre-methode",
+        "color_scheme": "scheme-3",
+        "image_desktop": "shopify://shop_images/Entrainement_avec_bandes_de_resistance_a_domicile.png",
+        "image_mobile": "shopify://shop_images/Entrainement_maison_avec_bandes_elastiques-6.png"
       }
     },
     "trust": {
       "type": "sp-trust",
-      "settings": {
-        "heading": "Nos engagements",
-        "color_scheme": "scheme-1",
-        "padding_top": 48,
-        "padding_bottom": 48
-      },
       "blocks": {
         "item_1": {
           "type": "item",
@@ -62,7 +67,13 @@
         "item_2",
         "item_3",
         "item_4"
-      ]
+      ],
+      "settings": {
+        "heading": "Nos engagements",
+        "color_scheme": "scheme-1",
+        "padding_top": 48,
+        "padding_bottom": 48
+      }
     },
     "featured": {
       "type": "featured-product",
@@ -81,7 +92,8 @@
           }
         },
         "price": {
-          "type": "price"
+          "type": "price",
+          "settings": {}
         },
         "short": {
           "type": "text",
@@ -98,7 +110,8 @@
           }
         },
         "quantity": {
-          "type": "quantity_selector"
+          "type": "quantity_selector",
+          "settings": {}
         },
         "buy": {
           "type": "buy_buttons",
@@ -154,14 +167,6 @@
     },
     "levels": {
       "type": "sp-resistance-levels",
-      "settings": {
-        "eyebrow": "Le kit",
-        "heading": "Trois niveaux de résistance",
-        "text": "<p>Une bande pour chaque étape de votre pratique.</p>",
-        "color_scheme": "scheme-2",
-        "padding_top": 96,
-        "padding_bottom": 96
-      },
       "blocks": {
         "level_1": {
           "type": "level",
@@ -170,7 +175,8 @@
             "dot_color": "#E5CFC5",
             "intensity": 1,
             "title": "Résistance légère",
-            "text": "<p>Découverte et mouvements doux.</p>"
+            "text": "<p>Découverte et mouvements doux.</p>",
+            "image": "shopify://shop_images/Bandes_de_resistance_en_tissu_et_pochette_en_mesh-5.png"
           }
         },
         "level_2": {
@@ -180,7 +186,8 @@
             "dot_color": "#A7B39F",
             "intensity": 2,
             "title": "Résistance intermédiaire",
-            "text": "<p>Progression et exercices variés.</p>"
+            "text": "<p>Progression et exercices variés.</p>",
+            "image": "shopify://shop_images/Bandes_de_resistance_colorees_et_pochette_en_mesh-4.png"
           }
         },
         "level_3": {
@@ -190,7 +197,8 @@
             "dot_color": "#B69B87",
             "intensity": 3,
             "title": "Résistance forte",
-            "text": "<p>Exercices plus exigeants.</p>"
+            "text": "<p>Exercices plus exigeants.</p>",
+            "image": "shopify://shop_images/Poche_noire_et_bandes_de_resistance_pastel-3.png"
           }
         }
       },
@@ -198,44 +206,49 @@
         "level_1",
         "level_2",
         "level_3"
-      ]
+      ],
+      "settings": {
+        "eyebrow": "Le kit",
+        "heading": "Trois niveaux de résistance",
+        "text": "<p>Une bande pour chaque étape de votre pratique.</p>",
+        "color_scheme": "scheme-2",
+        "padding_top": 96,
+        "padding_bottom": 96
+      }
     },
     "benefits": {
       "type": "sp-benefits",
-      "settings": {
-        "eyebrow": "Au quotidien",
-        "heading": "Une pratique qui s'adapte à vous",
-        "color_scheme": "scheme-1",
-        "padding_top": 96,
-        "padding_bottom": 96
-      },
       "blocks": {
         "benefit_1": {
           "type": "benefit",
           "settings": {
             "title": "Bougez à votre rythme.",
-            "text": "<p>Choisissez l'intensité qui vous convient et ajustez-la au fil des séances.</p>"
+            "text": "<p>Choisissez l'intensité qui vous convient et ajustez-la au fil des séances.</p>",
+            "image": "shopify://shop_images/Entrainement_maison_avec_bandes_elastiques-6.png"
           }
         },
         "benefit_2": {
           "type": "benefit",
           "settings": {
             "title": "Créez votre routine à domicile.",
-            "text": "<p>Quelques minutes suffisent pour installer un rituel, dans votre salon comme dans votre chambre.</p>"
+            "text": "<p>Quelques minutes suffisent pour installer un rituel, dans votre salon comme dans votre chambre.</p>",
+            "image": "shopify://shop_images/Bandes_de_resistance_pastel_en_studio-2.png"
           }
         },
         "benefit_3": {
           "type": "benefit",
           "settings": {
             "title": "Emportez votre pratique partout.",
-            "text": "<p>Le sac de rangement glisse dans une valise ou un sac de sport.</p>"
+            "text": "<p>Le sac de rangement glisse dans une valise ou un sac de sport.</p>",
+            "image": "shopify://shop_images/Bandes_de_resistance_aux_tons_naturels-1.png"
           }
         },
         "benefit_4": {
           "type": "benefit",
           "settings": {
             "title": "Variez vos exercices.",
-            "text": "<p>Bras, jambes, posture, gainage : alternez les mouvements selon vos envies.</p>"
+            "text": "<p>Bras, jambes, posture, gainage : alternez les mouvements selon vos envies.</p>",
+            "image": "shopify://shop_images/Entrainement_avec_bandes_de_resistance_a_domicile.png"
           }
         }
       },
@@ -244,39 +257,40 @@
         "benefit_2",
         "benefit_3",
         "benefit_4"
-      ]
+      ],
+      "settings": {
+        "eyebrow": "Au quotidien",
+        "heading": "Une pratique qui s'adapte à vous",
+        "color_scheme": "scheme-1",
+        "padding_top": 96,
+        "padding_bottom": 96
+      }
     },
     "howto": {
       "type": "sp-how-to",
-      "settings": {
-        "eyebrow": "Mode d'emploi",
-        "heading": "Comment utiliser le kit",
-        "color_scheme": "scheme-2",
-        "padding_top": 96,
-        "padding_bottom": 96,
-        "button_label": "Voir la méthode",
-        "button_link": "shopify://pages/notre-methode"
-      },
       "blocks": {
         "step_1": {
           "type": "step",
           "settings": {
             "title": "Choisissez votre niveau de résistance.",
-            "text": "<p>Commencez par la bande la plus souple pour apprendre le geste.</p>"
+            "text": "<p>Commencez par la bande la plus souple pour apprendre le geste.</p>",
+            "image": "shopify://shop_images/Bandes_de_resistance_colorees_et_pochette_en_mesh-4.png"
           }
         },
         "step_2": {
           "type": "step",
           "settings": {
             "title": "Sélectionnez votre exercice.",
-            "text": "<p>Bras, jambes ou gainage : suivez les mouvements présentés dans le guide.</p>"
+            "text": "<p>Bras, jambes ou gainage : suivez les mouvements présentés dans le guide.</p>",
+            "image": "shopify://shop_images/Entrainement_maison_avec_bandes_elastiques-6.png"
           }
         },
         "step_3": {
           "type": "step",
           "settings": {
             "title": "Progressez à votre rythme.",
-            "text": "<p>Changez de bande lorsque le mouvement devient trop facile.</p>"
+            "text": "<p>Changez de bande lorsque le mouvement devient trop facile.</p>",
+            "image": "shopify://shop_images/Entrainement_avec_bandes_de_resistance_a_domicile.png"
           }
         }
       },
@@ -284,20 +298,19 @@
         "step_1",
         "step_2",
         "step_3"
-      ]
+      ],
+      "settings": {
+        "eyebrow": "Mode d'emploi",
+        "heading": "Comment utiliser le kit",
+        "button_label": "Voir la méthode",
+        "button_link": "shopify://pages/notre-methode",
+        "color_scheme": "scheme-2",
+        "padding_top": 96,
+        "padding_bottom": 96
+      }
     },
     "guide": {
       "type": "sp-guide",
-      "settings": {
-        "is_available": false,
-        "eyebrow": "Offert avec le kit",
-        "heading": "Votre routine commence ici.",
-        "text": "<p>Découvrez des exercices accessibles pour intégrer progressivement le Pilates à votre quotidien.</p>",
-        "delivery_note": "<p>Le guide numérique est envoyé par e-mail après votre commande.</p>",
-        "color_scheme": "scheme-4",
-        "padding_top": 96,
-        "padding_bottom": 96
-      },
       "blocks": {
         "point_1": {
           "type": "point",
@@ -322,58 +335,67 @@
         "point_1",
         "point_2",
         "point_3"
-      ]
+      ],
+      "settings": {
+        "is_available": false,
+        "eyebrow": "Offert avec le kit",
+        "heading": "Votre routine commence ici.",
+        "text": "<p>Découvrez des exercices accessibles pour intégrer progressivement le Pilates à votre quotidien.</p>",
+        "delivery_note": "<p>Le guide numérique est envoyé par e-mail après votre commande.</p>",
+        "color_scheme": "scheme-4",
+        "padding_top": 96,
+        "padding_bottom": 96
+      }
     },
     "lifestyle": {
       "type": "sp-lifestyle",
-      "settings": {
-        "eyebrow": "Inspiration",
-        "heading": "Le bien-être, au quotidien",
-        "color_scheme": "scheme-1",
-        "padding_top": 96,
-        "padding_bottom": 96
-      },
       "blocks": {
         "image_1": {
           "type": "image",
           "settings": {
             "caption": "Pilates à domicile",
-            "show_caption": false
+            "show_caption": false,
+            "image": "shopify://shop_images/Entrainement_avec_bandes_de_resistance_a_domicile.png"
           }
         },
         "image_2": {
           "type": "image",
           "settings": {
             "caption": "Routine matinale",
-            "show_caption": false
+            "show_caption": false,
+            "image": "shopify://shop_images/Bandes_de_resistance_pastel_en_studio-2.png"
           }
         },
         "image_3": {
           "type": "image",
           "settings": {
             "caption": "Les bandes de résistance",
-            "show_caption": false
+            "show_caption": false,
+            "image": "shopify://shop_images/Bandes_de_resistance_en_tissu_et_pochette_en_mesh-5.png"
           }
         },
         "image_4": {
           "type": "image",
           "settings": {
             "caption": "Un intérieur lumineux",
-            "show_caption": false
+            "show_caption": false,
+            "image": "shopify://shop_images/Bandes_de_resistance_aux_tons_naturels-1.png"
           }
         },
         "image_5": {
           "type": "image",
           "settings": {
             "caption": "Le sac de rangement",
-            "show_caption": false
+            "show_caption": false,
+            "image": "shopify://shop_images/Entrainement_maison_avec_bandes_elastiques-6.png"
           }
         },
         "image_6": {
           "type": "image",
           "settings": {
             "caption": "Le bien-être au quotidien",
-            "show_caption": false
+            "show_caption": false,
+            "image": "shopify://shop_images/Poche_noire_et_bandes_de_resistance_pastel-3.png"
           }
         }
       },
@@ -384,7 +406,14 @@
         "image_4",
         "image_5",
         "image_6"
-      ]
+      ],
+      "settings": {
+        "eyebrow": "Inspiration",
+        "heading": "Le bien-être, au quotidien",
+        "color_scheme": "scheme-1",
+        "padding_top": 96,
+        "padding_bottom": 96
+      }
     },
     "reviews": {
       "type": "sp-reviews",
@@ -398,15 +427,6 @@
     },
     "faq": {
       "type": "sp-faq",
-      "settings": {
-        "eyebrow": "Questions fréquentes",
-        "heading": "Tout savoir sur le kit",
-        "as_h1": false,
-        "schema_markup": false,
-        "color_scheme": "scheme-1",
-        "padding_top": 96,
-        "padding_bottom": 96
-      },
       "blocks": {
         "question_1": {
           "type": "question",
@@ -466,7 +486,16 @@
         "question_5",
         "question_6",
         "question_7"
-      ]
+      ],
+      "settings": {
+        "eyebrow": "Questions fréquentes",
+        "heading": "Tout savoir sur le kit",
+        "as_h1": false,
+        "schema_markup": false,
+        "color_scheme": "scheme-1",
+        "padding_top": 96,
+        "padding_bottom": 96
+      }
     },
     "newsletter": {
       "type": "sp-newsletter",

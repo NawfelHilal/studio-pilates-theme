@@ -1,19 +1,32 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
       "type": "main-product",
       "blocks": {
         "title": {
-          "type": "title"
+          "type": "title",
+          "settings": {}
         },
         "price": {
-          "type": "price"
+          "type": "price",
+          "settings": {}
         },
         "rating": {
-          "type": "rating"
+          "type": "rating",
+          "settings": {}
         },
         "short": {
-          "type": "description"
+          "type": "description",
+          "settings": {}
         },
         "benefits": {
           "type": "custom_liquid",
@@ -29,7 +42,8 @@
           }
         },
         "quantity_selector": {
-          "type": "quantity_selector"
+          "type": "quantity_selector",
+          "settings": {}
         },
         "buy_buttons": {
           "type": "buy_buttons",
@@ -79,76 +93,50 @@
       "settings": {
         "enable_sticky_info": true,
         "color_scheme": "scheme-1",
-        "media_position": "left",
-        "gallery_layout": "thumbnail_slider",
         "media_size": "large",
         "constrain_to_viewport": true,
         "media_fit": "cover",
-        "image_zoom": "lightbox",
+        "gallery_layout": "thumbnail_slider",
         "mobile_thumbnails": "show",
+        "media_position": "left",
+        "image_zoom": "lightbox",
         "hide_variants": true,
         "enable_video_looping": true,
         "padding_top": 24,
         "padding_bottom": 48
       }
     },
-    "related-products": {
-      "type": "related-products",
-      "settings": {
-        "heading": "Vous aimerez aussi",
-        "heading_size": "h2",
-        "products_to_show": 4,
-        "columns_desktop": 4,
-        "color_scheme": "scheme-1",
-        "image_ratio": "square",
-        "image_shape": "default",
-        "show_secondary_image": true,
-        "show_vendor": false,
-        "show_rating": false,
-        "columns_mobile": "2",
-        "padding_top": 36,
-        "padding_bottom": 28
-      }
-    },
     "details": {
       "type": "sp-product-details",
-      "settings": {
-        "heading": "Tout sur le kit",
-        "placeholder_text": "[À compléter avec les informations fournisseur]",
-        "open_first": true,
-        "color_scheme": "scheme-1",
-        "padding_top": 48,
-        "padding_bottom": 48
-      },
       "blocks": {
-        "kit_contents_1": {
+        "kit": {
           "type": "kit_contents",
           "settings": {
             "title": "Contenu du colis",
             "fallback": "<ul><li>3 bandes de résistance (légère, intermédiaire, forte)</li><li>1 sac de rangement</li></ul>"
           }
         },
-        "specs_2": {
+        "specs": {
           "type": "specs",
           "settings": {
             "title": "Caractéristiques"
           }
         },
-        "usage_3": {
+        "usage": {
           "type": "usage",
           "settings": {
             "title": "Guide d'utilisation",
             "fallback": "<p>Vérifiez l'état de la bande avant chaque utilisation. Ne l'étirez pas au-delà de sa capacité et maintenez-la à distance du visage. Commencez par la résistance légère.</p>"
           }
         },
-        "shipping_4": {
+        "shipping": {
           "type": "shipping",
           "settings": {
             "title": "Livraison & retours",
             "content": "<p>[À COMPLÉTER : délais de préparation et de livraison réels.] Droit de rétractation de 14 jours à compter de la réception.</p>"
           }
         },
-        "safety_5": {
+        "safety": {
           "type": "safety",
           "settings": {
             "title": "Sécurité & informations fabricant"
@@ -156,50 +144,61 @@
         }
       },
       "block_order": [
-        "kit_contents_1",
-        "specs_2",
-        "usage_3",
-        "shipping_4",
-        "safety_5"
-      ]
+        "kit",
+        "specs",
+        "usage",
+        "shipping",
+        "safety"
+      ],
+      "settings": {
+        "heading": "Tout sur le kit",
+        "placeholder_text": "[À compléter avec les informations fournisseur]",
+        "open_first": true,
+        "color_scheme": "scheme-1",
+        "padding_top": 48,
+        "padding_bottom": 48
+      }
     },
     "howto": {
       "type": "sp-how-to",
-      "settings": {
-        "eyebrow": "En 3 étapes",
-        "heading": "Guide d'utilisation",
-        "color_scheme": "scheme-2",
-        "padding_top": 96,
-        "padding_bottom": 96
-      },
       "blocks": {
-        "step_1": {
+        "s1": {
           "type": "step",
           "settings": {
+            "image": "shopify://shop_images/Bandes_de_resistance_colorees_et_pochette_en_mesh-4.png",
             "title": "Choisissez votre niveau de résistance.",
             "text": "<p>Commencez par la bande la plus souple pour apprendre le geste.</p>"
           }
         },
-        "step_2": {
+        "s2": {
           "type": "step",
           "settings": {
+            "image": "shopify://shop_images/Entrainement_maison_avec_bandes_elastiques-6.png",
             "title": "Sélectionnez votre exercice.",
             "text": "<p>Bras, jambes ou gainage : suivez les mouvements présentés dans le guide.</p>"
           }
         },
-        "step_3": {
+        "s3": {
           "type": "step",
           "settings": {
+            "image": "shopify://shop_images/Entrainement_avec_bandes_de_resistance_a_domicile.png",
             "title": "Progressez à votre rythme.",
             "text": "<p>Changez de bande lorsque le mouvement devient trop facile.</p>"
           }
         }
       },
       "block_order": [
-        "step_1",
-        "step_2",
-        "step_3"
-      ]
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "settings": {
+        "eyebrow": "En 3 étapes",
+        "heading": "Guide d'utilisation",
+        "color_scheme": "scheme-2",
+        "padding_top": 96,
+        "padding_bottom": 96
+      }
     },
     "reviews": {
       "type": "sp-reviews",
@@ -213,6 +212,50 @@
     },
     "faq": {
       "type": "sp-faq",
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "Que contient le kit ?",
+            "answer": "<p>3 bandes de résistance de niveaux différents et 1 sac de rangement. [À CONFIRMER : matière, dimensions et couleurs selon la fiche fournisseur]</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "Comment choisir ma résistance ?",
+            "answer": "<p>Commencez avec la bande légère pour apprendre le geste, puis passez à la bande intermédiaire ou forte lorsque le mouvement devient facile.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "Comment entretenir les bandes ?",
+            "answer": "<p>[À CONFIRMER avec le fournisseur selon la matière : nettoyage, séchage, stockage à l'abri du soleil et de la chaleur.]</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "Quels sont les délais de livraison ?",
+            "answer": "<p>[À COMPLÉTER : délai de préparation + délai de transport réels, transporteur, zones desservies.]</p>"
+          }
+        },
+        "q5": {
+          "type": "question",
+          "settings": {
+            "question": "Comment retourner ma commande ?",
+            "answer": "<p>Vous disposez d'un délai légal de rétractation de 14 jours à compter de la réception. [À COMPLÉTER : adresse de retour, frais de retour, procédure.]</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5"
+      ],
       "settings": {
         "eyebrow": "FAQ",
         "heading": "Questions sur le kit",
@@ -221,67 +264,25 @@
         "color_scheme": "scheme-1",
         "padding_top": 96,
         "padding_bottom": 96
-      },
-      "blocks": {
-        "question_1": {
-          "type": "question",
-          "settings": {
-            "question": "Que contient le kit ?",
-            "answer": "<p>3 bandes de résistance de niveaux différents et 1 sac de rangement. [À CONFIRMER : matière, dimensions et couleurs selon la fiche fournisseur]</p>"
-          }
-        },
-        "question_2": {
-          "type": "question",
-          "settings": {
-            "question": "À qui s'adresse ce kit ?",
-            "answer": "<p>Aux personnes qui souhaitent pratiquer le Pilates ou des exercices doux à la maison, de la découverte à une pratique plus régulière. En cas de doute sur votre condition physique, demandez l'avis d'un professionnel de santé.</p>"
-          }
-        },
-        "question_3": {
-          "type": "question",
-          "settings": {
-            "question": "Comment choisir ma résistance ?",
-            "answer": "<p>Commencez avec la bande légère pour apprendre le geste, puis passez à la bande intermédiaire ou forte lorsque le mouvement devient facile.</p>"
-          }
-        },
-        "question_4": {
-          "type": "question",
-          "settings": {
-            "question": "Comment entretenir les bandes ?",
-            "answer": "<p>[À CONFIRMER avec le fournisseur selon la matière : nettoyage, séchage, stockage à l'abri du soleil et de la chaleur.]</p>"
-          }
-        },
-        "question_5": {
-          "type": "question",
-          "settings": {
-            "question": "Quels sont les délais de livraison ?",
-            "answer": "<p>[À COMPLÉTER : délai de préparation + délai de transport réels, transporteur, zones desservies.]</p>"
-          }
-        },
-        "question_6": {
-          "type": "question",
-          "settings": {
-            "question": "Comment retourner ma commande ?",
-            "answer": "<p>Vous disposez d'un délai légal de rétractation de 14 jours à compter de la réception. [À COMPLÉTER : adresse de retour, frais de retour, procédure.] Consultez notre politique de retour.</p>"
-          }
-        },
-        "question_7": {
-          "type": "question",
-          "settings": {
-            "question": "Comment recevoir mon guide numérique ?",
-            "answer": "<p>[À COMPLÉTER lorsque le guide sera disponible : mode d'envoi (e-mail, lien de téléchargement) et délai.]</p>"
-          }
-        }
-      },
-      "block_order": [
-        "question_1",
-        "question_2",
-        "question_3",
-        "question_4",
-        "question_5",
-        "question_6",
-        "question_7"
-      ]
+      }
+    },
+    "related-products": {
+      "type": "related-products",
+      "settings": {
+        "heading": "Vous aimerez aussi",
+        "heading_size": "h2",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "color_scheme": "scheme-1",
+        "image_ratio": "square",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "padding_top": 36,
+        "padding_bottom": 28
+      }
     },
     "sticky": {
       "type": "sp-sticky-atc",
