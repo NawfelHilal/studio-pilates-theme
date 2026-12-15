@@ -1,0 +1,86 @@
+{%- style -%}
+  #shopify-section-{{ section.id }} .sp-section { --sp-pt: {{ section.settings.padding_top }}px; --sp-pb: {{ section.settings.padding_bottom }}px; }
+{%- endstyle -%}
+<div class="color-{{ section.settings.color_scheme }} gradient">
+  <div class="sp-section page-width">
+    <div class="sp-heading-wrap">
+      {%- if section.settings.eyebrow != blank -%}<p class="sp-eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+      {%- if section.settings.as_h1 -%}
+        <h1 class="h1">{{ section.settings.heading | escape }}</h1>
+      {%- else -%}
+        <h2 class="h1">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+    </div>
+    <div class="sp-faq">
+      {%- for block in section.blocks -%}
+        <details class="sp-faq__item" id="Faq-{{ block.id }}" {{ block.shopify_attributes }}>
+          <summary class="sp-faq__summary">
+            <span>{{ block.settings.question | escape }}</span>
+            <span class="sp-faq__icon" aria-hidden="true"></span>
+          </summary>
+          <div class="sp-faq__answer rte">{{ block.settings.answer }}</div>
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{%- if section.settings.schema_markup and section.blocks.size > 0 -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {%- for block in section.blocks -%}
+          {
+            "@type": "Question",
+            "name": {{ block.settings.question | json }},
+            "acceptedAnswer": { "@type": "Answer", "text": {{ block.settings.answer | strip_html | json }} }
+          }{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ]
+    }
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "SP · FAQ",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 20,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Sur-titre", "default": "Questions fréquentes" },
+    { "type": "text", "id": "heading", "label": "Titre", "default": "Tout savoir sur le kit" },
+    { "type": "checkbox", "id": "as_h1", "label": "Titre en H1 (page FAQ dédiée)", "default": false },
+    { "type": "checkbox", "id": "schema_markup", "label": "Données structurées FAQPage", "info": "Activer sur une seule page (page FAQ) pour éviter les doublons.", "default": false },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:sections.all.colors.label", "default": "scheme-1" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 160, "step": 8, "unit": "px", "label": "Marge haute", "default": 96 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 160, "step": 8, "unit": "px", "label": "Marge basse", "default": 96 }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "Que contient le kit ?" },
+        { "type": "richtext", "id": "answer", "label": "Réponse" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "SP · FAQ",
+      "blocks": [
+        { "type": "question", "settings": { "question": "Que contient le kit ?", "answer": "<p>3 bandes de résistance de niveaux différents et 1 sac de rangement. [À CONFIRMER : matière, dimensions et couleurs selon la fiche fournisseur]</p>" } },
+        { "type": "question", "settings": { "question": "À qui s'adresse ce kit ?", "answer": "<p>Aux personnes qui souhaitent pratiquer le Pilates ou des exercices doux à la maison, de la découverte à une pratique plus régulière. En cas de doute sur votre condition physique, demandez l'avis d'un professionnel de santé.</p>" } },
+        { "type": "question", "settings": { "question": "Comment choisir ma résistance ?", "answer": "<p>Commencez avec la bande légère pour apprendre le geste, puis passez à la bande intermédiaire ou forte lorsque le mouvement devient facile.</p>" } },
+        { "type": "question", "settings": { "question": "Comment entretenir les bandes ?", "answer": "<p>[À CONFIRMER avec le fournisseur selon la matière : nettoyage, séchage, stockage à l'abri du soleil et de la chaleur.]</p>" } },
+        { "type": "question", "settings": { "question": "Quels sont les délais de livraison ?", "answer": "<p>[À COMPLÉTER : délai de préparation + délai de transport réels, transporteur, zones desservies.]</p>" } },
+        { "type": "question", "settings": { "question": "Comment retourner ma commande ?", "answer": "<p>Vous disposez d'un délai légal de rétractation de 14 jours à compter de la réception. [À COMPLÉTER : adresse de retour, frais de retour, procédure.] Consultez notre politique de retour.</p>" } },
+        { "type": "question", "settings": { "question": "Comment recevoir mon guide numérique ?", "answer": "<p>[À COMPLÉTER lorsque le guide sera disponible : mode d'envoi (e-mail, lien de téléchargement) et délai.]</p>" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

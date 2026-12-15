@@ -1,0 +1,69 @@
+{%- style -%}
+  #shopify-section-{{ section.id }} .sp-section { --sp-pt: {{ section.settings.padding_top }}px; --sp-pb: {{ section.settings.padding_bottom }}px; }
+{%- endstyle -%}
+<div class="color-{{ section.settings.color_scheme }} gradient">
+  <div class="sp-section page-width">
+    <div class="sp-newsletter">
+      {%- if section.settings.eyebrow != blank -%}<p class="sp-eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+      <h2 class="h1">{{ section.settings.heading | escape }}</h2>
+      {%- if section.settings.text != blank -%}<div class="sp-lead" style="margin-inline:auto">{{ section.settings.text }}</div>{%- endif -%}
+
+      {%- form 'customer', class: 'newsletter-form', id: 'SpNewsletter-{{ section.id }}' -%}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        <div class="sp-newsletter__form">
+          <div class="field">
+            <input
+              id="SpNewsletterEmail-{{ section.id }}"
+              type="email"
+              name="contact[email]"
+              class="field__input"
+              value="{{ form.email }}"
+              aria-required="true"
+              autocorrect="off"
+              autocapitalize="off"
+              autocomplete="email"
+              {% if form.errors %}
+                autofocus aria-invalid="true" aria-describedby="SpNewsletterError-{{ section.id }}"
+              {% elsif form.posted_successfully? %}
+                aria-describedby="SpNewsletterSuccess-{{ section.id }}"
+              {% endif %}
+              placeholder="{{ 'newsletter.label' | t }}"
+              required
+            >
+            <label class="field__label" for="SpNewsletterEmail-{{ section.id }}">{{ 'newsletter.label' | t }}</label>
+          </div>
+          <button type="submit" class="button" name="commit">{{ section.settings.button_label | escape }}</button>
+        </div>
+        {%- if form.errors -%}
+          <p id="SpNewsletterError-{{ section.id }}" class="form__message" role="alert">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
+        {%- endif -%}
+        {%- if form.posted_successfully? -%}
+          <p id="SpNewsletterSuccess-{{ section.id }}" class="form__message" role="status" tabindex="-1" autofocus>{{ section.settings.success | escape }}</p>
+        {%- endif -%}
+        {%- if section.settings.consent != blank -%}
+          <div class="sp-newsletter__consent rte">{{ section.settings.consent }}</div>
+        {%- endif -%}
+      {%- endform -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "SP · Newsletter",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Sur-titre", "default": "Newsletter" },
+    { "type": "text", "id": "heading", "label": "Titre", "default": "Faites de votre bien-être une habitude." },
+    { "type": "richtext", "id": "text", "label": "Texte", "default": "<p>Conseils, routines et nouveautés, une fois de temps en temps.</p>" },
+    { "type": "text", "id": "button_label", "label": "Bouton", "default": "S'inscrire" },
+    { "type": "text", "id": "success", "label": "Message de confirmation", "default": "Merci, votre inscription est confirmée." },
+    { "type": "richtext", "id": "consent", "label": "Mention de consentement", "default": "<p>En vous inscrivant, vous acceptez de recevoir nos e-mails marketing. Vous pouvez vous désinscrire à tout moment via le lien présent dans chaque e-mail. Voir notre <a href=\"/policies/privacy-policy\">politique de confidentialité</a>.</p>" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:sections.all.colors.label", "default": "scheme-2" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 160, "step": 8, "unit": "px", "label": "Marge haute", "default": 96 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 160, "step": 8, "unit": "px", "label": "Marge basse", "default": 96 }
+  ],
+  "presets": [ { "name": "SP · Newsletter" } ]
+}
+{% endschema %}

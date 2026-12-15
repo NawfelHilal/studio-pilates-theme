@@ -1,0 +1,117 @@
+{%- comment -%}
+  Contenu du colis, caractéristiques, guide d'utilisation, sécurité & conformité (GPSR).
+  Les valeurs viennent des métachamps produit (namespace « custom »), définis dans
+  Paramètres > Données personnalisées > Produits. Si un métachamp est vide, un
+  placeholder explicite est affiché — rien n'est inventé.
+{%- endcomment -%}
+{%- style -%}
+  #shopify-section-{{ section.id }} .sp-section { --sp-pt: {{ section.settings.padding_top }}px; --sp-pb: {{ section.settings.padding_bottom }}px; }
+{%- endstyle -%}
+{%- liquid
+  assign mf = product.metafields.custom
+  assign todo = '<span class="sp-todo">' | append: section.settings.placeholder_text | append: '</span>'
+-%}
+<div class="color-{{ section.settings.color_scheme }} gradient">
+  <div class="sp-section page-width">
+    <div class="sp-heading-wrap sp-heading-wrap--left">
+      <h2 class="h2">{{ section.settings.heading | escape }}</h2>
+    </div>
+    <div class="sp-faq" style="margin:0; max-width: 88rem">
+      {%- for block in section.blocks -%}
+        <details class="sp-faq__item" {% if forloop.first and section.settings.open_first %}open{% endif %} {{ block.shopify_attributes }}>
+          <summary class="sp-faq__summary">
+            <span>{{ block.settings.title | escape }}</span>
+            <span class="sp-faq__icon" aria-hidden="true"></span>
+          </summary>
+          <div class="sp-faq__answer rte">
+            {%- case block.type -%}
+              {%- when 'kit_contents' -%}
+                {%- if mf.kit_contents != blank -%}
+                  {{ mf.kit_contents | metafield_tag }}
+                {%- else -%}
+                  {{ block.settings.fallback }}
+                {%- endif -%}
+              {%- when 'specs' -%}
+                <dl class="sp-specs">
+                  <dt>Matière</dt><dd>{% if mf.material != blank %}{{ mf.material | escape }}{% else %}{{ todo }}{% endif %}</dd>
+                  <dt>Dimensions</dt><dd>{% if mf.dimensions != blank %}{{ mf.dimensions | escape }}{% else %}{{ todo }}{% endif %}</dd>
+                  <dt>Niveaux de résistance</dt><dd>{% if mf.resistance_levels != blank %}{{ mf.resistance_levels | escape }}{% else %}{{ todo }}{% endif %}</dd>
+                  <dt>Couleurs</dt><dd>{% if mf.colors != blank %}{{ mf.colors | escape }}{% else %}{{ todo }}{% endif %}</dd>
+                  <dt>Entretien</dt><dd>{% if mf.care != blank %}{{ mf.care | escape }}{% else %}{{ todo }}{% endif %}</dd>
+                </dl>
+              {%- when 'usage' -%}
+                {%- if mf.usage_guide != blank -%}
+                  {{ mf.usage_guide | metafield_tag }}
+                {%- else -%}
+                  {{ block.settings.fallback }}
+                {%- endif -%}
+              {%- when 'shipping' -%}
+                {{ block.settings.content }}
+                {%- if block.settings.page != blank -%}<p><a href="{{ block.settings.page.url }}">{{ block.settings.page.title | escape }}</a></p>{%- endif -%}
+              {%- when 'safety' -%}
+                <dl class="sp-specs">
+                  <dt>Fabricant</dt><dd>{% if mf.gpsr_manufacturer != blank %}{{ mf.gpsr_manufacturer | escape }}{% else %}{{ todo }}{% endif %}</dd>
+                  <dt>Opérateur économique responsable dans l'UE</dt><dd>{% if mf.gpsr_eu_operator != blank %}{{ mf.gpsr_eu_operator | escape }}{% else %}{{ todo }}{% endif %}</dd>
+                  <dt>Référence / lot (traçabilité)</dt><dd>{% if mf.gpsr_reference != blank %}{{ mf.gpsr_reference | escape }}{% elsif product.selected_or_first_available_variant.sku != blank %}{{ product.selected_or_first_available_variant.sku | escape }}{% else %}{{ todo }}{% endif %}</dd>
+                  <dt>Avertissements et consignes de sécurité</dt><dd>{% if mf.gpsr_warnings != blank %}{{ mf.gpsr_warnings | escape }}{% else %}{{ todo }}{% endif %}</dd>
+                </dl>
+            {%- endcase -%}
+          </div>
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% style %}
+  .sp-specs { display: grid; grid-template-columns: minmax(12rem, 1fr) 2fr; gap: 0.8rem 2rem; margin: 0; }
+  .sp-specs dt { opacity: 0.7; }
+  .sp-specs dd { margin: 0; }
+  @media screen and (max-width: 749px) { .sp-specs { grid-template-columns: 1fr; gap: 0.2rem; } .sp-specs dd { margin-bottom: 1rem; } }
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "SP · Détails produit",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Titre", "default": "Tout sur le kit" },
+    { "type": "text", "id": "placeholder_text", "label": "Texte affiché si une info manque", "default": "[À compléter avec les informations fournisseur]", "info": "Vider ce champ seulement quand toutes les informations sont renseignées." },
+    { "type": "checkbox", "id": "open_first", "label": "Ouvrir le premier onglet", "default": true },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:sections.all.colors.label", "default": "scheme-1" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 160, "step": 8, "unit": "px", "label": "Marge haute", "default": 48 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 160, "step": 8, "unit": "px", "label": "Marge basse", "default": 48 }
+  ],
+  "blocks": [
+    { "type": "kit_contents", "name": "Contenu du colis", "limit": 1, "settings": [
+      { "type": "text", "id": "title", "label": "Titre", "default": "Contenu du colis" },
+      { "type": "richtext", "id": "fallback", "label": "Contenu si métachamp custom.kit_contents vide", "default": "<ul><li>3 bandes de résistance (légère, intermédiaire, forte)</li><li>1 sac de rangement</li></ul>" }
+    ] },
+    { "type": "specs", "name": "Caractéristiques", "limit": 1, "settings": [
+      { "type": "text", "id": "title", "label": "Titre", "default": "Caractéristiques" },
+      { "type": "paragraph", "content": "Métachamps lus : custom.material, custom.dimensions, custom.resistance_levels, custom.colors, custom.care" }
+    ] },
+    { "type": "usage", "name": "Guide d'utilisation", "limit": 1, "settings": [
+      { "type": "text", "id": "title", "label": "Titre", "default": "Guide d'utilisation" },
+      { "type": "richtext", "id": "fallback", "label": "Contenu si métachamp custom.usage_guide vide", "default": "<p>Vérifiez l'état de la bande avant chaque utilisation. Ne l'étirez pas au-delà de sa capacité et maintenez-la à distance du visage. Commencez par la résistance légère.</p>" }
+    ] },
+    { "type": "shipping", "name": "Livraison & retours", "limit": 1, "settings": [
+      { "type": "text", "id": "title", "label": "Titre", "default": "Livraison & retours" },
+      { "type": "richtext", "id": "content", "label": "Contenu", "default": "<p>[À COMPLÉTER : délais de préparation et de livraison réels.] Droit de rétractation de 14 jours à compter de la réception.</p>" },
+      { "type": "page", "id": "page", "label": "Lien vers la page politique" }
+    ] },
+    { "type": "safety", "name": "Sécurité & conformité (GPSR)", "limit": 1, "settings": [
+      { "type": "text", "id": "title", "label": "Titre", "default": "Sécurité & informations fabricant" },
+      { "type": "paragraph", "content": "Métachamps lus : custom.gpsr_manufacturer, custom.gpsr_eu_operator, custom.gpsr_reference, custom.gpsr_warnings" }
+    ] }
+  ],
+  "presets": [
+    {
+      "name": "SP · Détails produit",
+      "blocks": [ { "type": "kit_contents" }, { "type": "specs" }, { "type": "usage" }, { "type": "shipping" }, { "type": "safety" } ]
+    }
+  ],
+  "enabled_on": { "templates": ["product"] }
+}
+{% endschema %}

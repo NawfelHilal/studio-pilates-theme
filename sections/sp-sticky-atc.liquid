@@ -1,0 +1,46 @@
+{%- comment -%}
+  Barre d'achat sticky (mobile par défaut). Ne contient aucune logique panier :
+  le bouton déclenche le bouton « Ajouter au panier » natif de la section produit,
+  donc variantes, stock et panier latéral restent gérés par Dawn.
+{%- endcomment -%}
+{%- if product and section.settings.enabled -%}
+  <sp-sticky-atc
+    class="sp-sticky-atc color-{{ section.settings.color_scheme }}"
+    data-main-section="{{ section.settings.main_section_id | escape }}"
+    data-mobile-only="{{ section.settings.mobile_only }}"
+    aria-hidden="true"
+    inert
+  >
+    <div class="sp-sticky-atc__info">
+      <p class="sp-sticky-atc__title">{{ product.title | escape }}</p>
+      <p class="sp-sticky-atc__price" data-sticky-price>{{ product.selected_or_first_available_variant.price | money }}</p>
+    </div>
+    <button type="button" class="button"{% unless product.selected_or_first_available_variant.available %} disabled{% endunless %}>
+      <span>{{ 'products.product.add_to_cart' | t }}</span>
+    </button>
+  </sp-sticky-atc>
+  <script>
+    (function () {
+      var el = document.currentScript.previousElementSibling;
+      if (!el.dataset.mainSection) {
+        var info = document.querySelector('[id^="ProductInfo-"]');
+        if (info) el.dataset.mainSection = info.id.replace('ProductInfo-', '');
+      }
+    })();
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "SP · Barre d'achat sticky",
+  "tag": "div",
+  "settings": [
+    { "type": "checkbox", "id": "enabled", "label": "Activer", "default": true },
+    { "type": "checkbox", "id": "mobile_only", "label": "Mobile uniquement", "default": true },
+    { "type": "text", "id": "main_section_id", "label": "ID de la section produit (avancé)", "info": "Laisser vide : détection automatique." },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:sections.all.colors.label", "default": "scheme-1" }
+  ],
+  "enabled_on": { "templates": ["product"] },
+  "presets": [ { "name": "SP · Barre d'achat sticky" } ]
+}
+{% endschema %}

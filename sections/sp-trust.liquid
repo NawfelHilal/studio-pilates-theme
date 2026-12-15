@@ -1,0 +1,62 @@
+{%- style -%}
+  #shopify-section-{{ section.id }} .sp-section { --sp-pt: {{ section.settings.padding_top }}px; --sp-pb: {{ section.settings.padding_bottom }}px; }
+{%- endstyle -%}
+<div class="color-{{ section.settings.color_scheme }} gradient">
+  <div class="sp-section page-width">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="visually-hidden">{{ section.settings.heading | escape }}</h2>
+    {%- endif -%}
+    <ul class="sp-trust__list" role="list">
+      {%- for block in section.blocks -%}
+        <li class="sp-trust__item sp-reveal" {{ block.shopify_attributes }}>
+          <span class="sp-trust__icon">{% render 'sp-icon', name: block.settings.icon %}</span>
+          <p class="sp-trust__title">{{ block.settings.title | escape }}</p>
+          {%- if block.settings.text != blank -%}
+            <p class="sp-trust__text">{{ block.settings.text | escape }}</p>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "SP · Réassurance",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Titre (accessibilité, masqué)", "default": "Nos engagements" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:sections.all.colors.label", "default": "scheme-1" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Marge haute", "default": 48 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Marge basse", "default": 48 }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Élément",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icône", "options": [
+          { "value": "levels", "label": "Niveaux" }, { "value": "adapt", "label": "Pratique" }, { "value": "bag", "label": "Sac" },
+          { "value": "lock", "label": "Cadenas" }, { "value": "truck", "label": "Livraison" }, { "value": "return", "label": "Retour" },
+          { "value": "leaf", "label": "Feuille" }, { "value": "book", "label": "Guide" }, { "value": "heart", "label": "Cœur" }, { "value": "chat", "label": "Contact" }
+        ], "default": "levels" },
+        { "type": "text", "id": "title", "label": "Titre", "default": "3 niveaux de résistance" },
+        { "type": "text", "id": "text", "label": "Texte" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "SP · Réassurance",
+      "blocks": [
+        { "type": "item", "settings": { "icon": "levels", "title": "3 niveaux de résistance" } },
+        { "type": "item", "settings": { "icon": "adapt", "title": "Adapté à différents niveaux de pratique" } },
+        { "type": "item", "settings": { "icon": "bag", "title": "Facile à transporter" } },
+        { "type": "item", "settings": { "icon": "lock", "title": "Paiement sécurisé" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

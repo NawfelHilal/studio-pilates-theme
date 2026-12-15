@@ -1,0 +1,80 @@
+{%- comment -%}
+  Guide numérique offert. Masqué en boutique tant que « Guide disponible » n'est pas coché,
+  pour ne jamais annoncer un guide qui n'existe pas encore.
+{%- endcomment -%}
+{%- if section.settings.is_available or request.design_mode -%}
+  {%- style -%}
+    #shopify-section-{{ section.id }} .sp-section { --sp-pt: {{ section.settings.padding_top }}px; --sp-pb: {{ section.settings.padding_bottom }}px; }
+  {%- endstyle -%}
+  <div class="color-{{ section.settings.color_scheme }} gradient">
+    <div class="sp-section page-width">
+      {%- unless section.settings.is_available -%}
+        <p class="sp-editor-notice">Visible uniquement dans l'éditeur : cochez « Guide disponible » quand le guide est prêt et branché à votre app de produits numériques.</p>
+      {%- endunless -%}
+      <div class="sp-guide__grid">
+        <div class="sp-media sp-guide__media sp-reveal">
+          {% render 'sp-media',
+            image: section.settings.image,
+            placeholder: 'product-1',
+            label: 'Mockup du guide à fournir',
+            sizes: '(min-width: 750px) 45vw, 100vw',
+            alt: section.settings.heading
+          %}
+        </div>
+        <div class="sp-reveal">
+          {%- if section.settings.eyebrow != blank -%}<p class="sp-eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+          <h2 class="h1">{{ section.settings.heading | escape }}</h2>
+          <div class="sp-lead">{{ section.settings.text }}</div>
+          {%- if section.blocks.size > 0 -%}
+            <ul class="sp-guide__list" role="list">
+              {%- for block in section.blocks -%}
+                <li {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+          {%- if section.settings.delivery_note != blank -%}
+            <div class="rte" style="margin-top: 2rem; opacity: .8">{{ section.settings.delivery_note }}</div>
+          {%- endif -%}
+          {%- if section.settings.button_label != blank -%}
+            <div class="sp-buttons"><a class="button" href="{{ section.settings.button_link | default: '#' }}">{{ section.settings.button_label | escape }}</a></div>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "SP · Guide offert",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "checkbox", "id": "is_available", "label": "Guide disponible", "info": "Laisser décoché tant que le guide n'est pas finalisé : la section reste invisible pour les visiteurs.", "default": false },
+    { "type": "image_picker", "id": "image", "label": "Mockup du guide (4:5)" },
+    { "type": "text", "id": "eyebrow", "label": "Sur-titre", "default": "Offert avec le kit" },
+    { "type": "text", "id": "heading", "label": "Titre", "default": "Votre routine commence ici." },
+    { "type": "richtext", "id": "text", "label": "Sous-titre", "default": "<p>Découvrez des exercices accessibles pour intégrer progressivement le Pilates à votre quotidien.</p>" },
+    { "type": "richtext", "id": "delivery_note", "label": "Mode de réception", "default": "<p>Le guide numérique est envoyé par e-mail après votre commande.</p>", "info": "À adapter à l'application de livraison numérique choisie." },
+    { "type": "text", "id": "button_label", "label": "Bouton (optionnel)" },
+    { "type": "url", "id": "button_link", "label": "Lien du bouton" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:sections.all.colors.label", "default": "scheme-4" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 160, "step": 8, "unit": "px", "label": "Marge haute", "default": 96 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 160, "step": 8, "unit": "px", "label": "Marge basse", "default": 96 }
+  ],
+  "blocks": [
+    { "type": "point", "name": "Point clé", "settings": [ { "type": "text", "id": "text", "label": "Texte", "default": "Exercices expliqués pas à pas" } ] }
+  ],
+  "presets": [
+    {
+      "name": "SP · Guide offert",
+      "blocks": [
+        { "type": "point", "settings": { "text": "Exercices expliqués pas à pas" } },
+        { "type": "point", "settings": { "text": "Conseils pour choisir sa résistance" } },
+        { "type": "point", "settings": { "text": "Idées de routines courtes" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

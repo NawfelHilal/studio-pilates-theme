@@ -1,0 +1,45 @@
+{%- comment -%}
+  Conteneur pour une app d'avis (Judge.me, etc.) via un bloc d'app.
+  Aucun avis n'est généré par le thème. Masqué tant que « Afficher » n'est pas coché.
+{%- endcomment -%}
+{%- if section.settings.enabled or request.design_mode -%}
+  {%- style -%}
+    #shopify-section-{{ section.id }} .sp-section { --sp-pt: {{ section.settings.padding_top }}px; --sp-pb: {{ section.settings.padding_bottom }}px; }
+  {%- endstyle -%}
+  <div class="color-{{ section.settings.color_scheme }} gradient">
+    <div class="sp-section page-width">
+      {%- unless section.settings.enabled -%}
+        <p class="sp-editor-notice">Section masquée pour les visiteurs. Ajoutez le bloc de votre application d'avis puis cochez « Afficher » dès que de vrais avis sont publiés.</p>
+      {%- endunless -%}
+      {%- if section.settings.heading != blank -%}
+        <div class="sp-heading-wrap"><h2 class="h1">{{ section.settings.heading | escape }}</h2></div>
+      {%- endif -%}
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when '@app' -%}
+            {% render block %}
+        {%- endcase -%}
+      {%- endfor -%}
+      {%- if section.blocks.size == 0 and request.design_mode -%}
+        <div class="sp-reviews__notice">Ajoutez ici le bloc « Avis » de votre application (Judge.me, Shopify Product Reviews…).</div>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "SP · Avis clients",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    { "type": "checkbox", "id": "enabled", "label": "Afficher", "info": "À cocher uniquement lorsque de véritables avis sont disponibles.", "default": false },
+    { "type": "text", "id": "heading", "label": "Titre", "default": "Elles en parlent" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:sections.all.colors.label", "default": "scheme-1" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 160, "step": 8, "unit": "px", "label": "Marge haute", "default": 80 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 160, "step": 8, "unit": "px", "label": "Marge basse", "default": 80 }
+  ],
+  "blocks": [ { "type": "@app" } ],
+  "presets": [ { "name": "SP · Avis clients" } ]
+}
+{% endschema %}

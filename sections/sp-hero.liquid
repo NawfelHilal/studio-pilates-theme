@@ -1,0 +1,89 @@
+{%- liquid
+  assign has_mobile = false
+  if section.settings.image_mobile != blank
+    assign has_mobile = true
+  endif
+  assign overlay = section.settings.overlay | divided_by: 100.0
+-%}
+<section
+  class="sp-hero color-{{ section.settings.color_scheme }} sp-hero--align-{{ section.settings.alignment }}{% if has_mobile %} sp-hero--has-mobile{% endif %}{% if section.settings.vertical == 'center' %} sp-hero--center{% endif %}"
+  style="--sp-overlay: {{ overlay }}; --sp-hero-h: {{ section.settings.height_desktop }}vh; --sp-hero-h-mobile: {{ section.settings.height_mobile }}svh;"
+  aria-labelledby="SpHeroTitle-{{ section.id }}"
+>
+  <div class="sp-hero__media sp-hero__media--desktop">
+    {% render 'sp-media',
+      image: section.settings.image_desktop,
+      eager: true,
+      placeholder: 'hero-apparel-1',
+      label: 'Visuel à fournir — hero desktop 2400×1350',
+      alt: section.settings.title
+    %}
+  </div>
+  <div class="sp-hero__media sp-hero__media--mobile">
+    {%- if has_mobile -%}
+      {% render 'sp-media', image: section.settings.image_mobile, eager: true, sizes: '100vw', alt: section.settings.title %}
+    {%- else -%}
+      {% render 'sp-media',
+        image: section.settings.image_desktop,
+        eager: true,
+        placeholder: 'hero-apparel-1',
+        label: 'Visuel à fournir — hero mobile 1080×1620',
+        alt: section.settings.title
+      %}
+    {%- endif -%}
+  </div>
+  <div class="sp-hero__overlay" aria-hidden="true"></div>
+
+  <div class="sp-hero__content page-width">
+    <div class="sp-hero__inner">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="sp-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      <h1 id="SpHeroTitle-{{ section.id }}" class="sp-hero__title {{ section.settings.heading_size }}">
+        {{ section.settings.title | escape }}
+      </h1>
+      {%- if section.settings.subtitle != blank -%}
+        <div class="sp-lead">{{ section.settings.subtitle }}</div>
+      {%- endif -%}
+      <div class="sp-buttons">
+        {%- if section.settings.button_label_1 != blank -%}
+          <a class="button" href="{{ section.settings.button_link_1 | default: routes.all_products_collection_url }}">
+            {{- section.settings.button_label_1 | escape -}}
+          </a>
+        {%- endif -%}
+        {%- if section.settings.button_label_2 != blank -%}
+          <a class="button button--secondary" href="{{ section.settings.button_link_2 | default: '#' }}">
+            {{- section.settings.button_label_2 | escape -}}
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "SP · Hero",
+  "tag": "div",
+  "class": "section sp-section-hero",
+  "settings": [
+    { "type": "image_picker", "id": "image_desktop", "label": "Image desktop", "info": "2400×1350 px conseillé (16:9)" },
+    { "type": "image_picker", "id": "image_mobile", "label": "Image mobile", "info": "1080×1620 px conseillé (2:3). Si vide, l'image desktop est utilisée." },
+    { "type": "range", "id": "overlay", "min": 0, "max": 80, "step": 5, "unit": "%", "label": "Assombrissement bas de l'image", "default": 35 },
+    { "type": "range", "id": "height_desktop", "min": 50, "max": 100, "step": 2, "unit": "vh", "label": "Hauteur desktop", "default": 86 },
+    { "type": "range", "id": "height_mobile", "min": 50, "max": 100, "step": 2, "unit": "%", "label": "Hauteur mobile (% écran)", "default": 78 },
+    { "type": "select", "id": "alignment", "label": "Alignement", "options": [ { "value": "left", "label": "Gauche" }, { "value": "center", "label": "Centré" } ], "default": "left" },
+    { "type": "select", "id": "vertical", "label": "Position verticale (desktop)", "options": [ { "value": "bottom", "label": "Bas" }, { "value": "center", "label": "Centre" } ], "default": "bottom" },
+    { "type": "text", "id": "eyebrow", "label": "Sur-titre", "default": "Pilates à domicile" },
+    { "type": "text", "id": "title", "label": "Titre (H1)", "default": "Votre studio de Pilates, à la maison." },
+    { "type": "select", "id": "heading_size", "label": "Taille du titre", "options": [ { "value": "h1", "label": "Moyen" }, { "value": "h0", "label": "Grand" }, { "value": "hxl", "label": "Très grand" } ], "default": "h0" },
+    { "type": "richtext", "id": "subtitle", "label": "Sous-titre", "default": "<p>Découvrez une nouvelle façon de bouger, à votre rythme, avec nos essentiels de Pilates.</p>" },
+    { "type": "text", "id": "button_label_1", "label": "Bouton principal", "default": "Découvrir le kit" },
+    { "type": "url", "id": "button_link_1", "label": "Lien bouton principal" },
+    { "type": "text", "id": "button_label_2", "label": "Bouton secondaire", "default": "Explorer la méthode" },
+    { "type": "url", "id": "button_link_2", "label": "Lien bouton secondaire" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:sections.all.colors.label", "default": "scheme-3" }
+  ],
+  "presets": [ { "name": "SP · Hero" } ]
+}
+{% endschema %}

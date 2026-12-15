@@ -1,0 +1,89 @@
+{%- style -%}
+  #shopify-section-{{ section.id }} .sp-section { --sp-pt: {{ section.settings.padding_top }}px; --sp-pb: {{ section.settings.padding_bottom }}px; }
+{%- endstyle -%}
+<div class="color-{{ section.settings.color_scheme }} gradient">
+  <div class="sp-section page-width">
+    <div class="sp-heading-wrap sp-reveal">
+      {%- if section.settings.eyebrow != blank -%}<p class="sp-eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+      <h2 class="h1">{{ section.settings.heading | escape }}</h2>
+      {%- if section.settings.text != blank -%}<div class="sp-lead">{{ section.settings.text }}</div>{%- endif -%}
+    </div>
+    <ol class="sp-steps" role="list">
+      {%- for block in section.blocks -%}
+        <li class="sp-step sp-reveal" {{ block.shopify_attributes }}>
+          <div class="sp-media sp-step__media">
+            {%- if block.settings.video != blank -%}
+              {{ block.settings.video
+                | video_tag:
+                  autoplay: true,
+                  loop: true,
+                  muted: true,
+                  playsinline: true,
+                  controls: false,
+                  preload: 'none',
+                  image_size: '800x'
+              }}
+            {%- else -%}
+              {% render 'sp-media',
+                image: block.settings.image,
+                placeholder: 'lifestyle-1',
+                label: 'Image ou vidéo d’exercice à fournir',
+                sizes: '(min-width: 990px) 33vw, 100vw',
+                alt: block.settings.title
+              %}
+            {%- endif -%}
+          </div>
+          <span class="sp-step__num" aria-hidden="true"></span>
+          <h3 class="sp-step__title h3">{{ block.settings.title | escape }}</h3>
+          <div class="rte">{{ block.settings.text }}</div>
+        </li>
+      {%- endfor -%}
+    </ol>
+    {%- if section.settings.button_label != blank -%}
+      <div class="sp-buttons" style="justify-content:center">
+        <a class="button button--secondary" href="{{ section.settings.button_link | default: '#' }}">{{ section.settings.button_label | escape }}</a>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "SP · Comment utiliser",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Sur-titre", "default": "Mode d'emploi" },
+    { "type": "text", "id": "heading", "label": "Titre", "default": "Comment utiliser le kit" },
+    { "type": "richtext", "id": "text", "label": "Introduction" },
+    { "type": "text", "id": "button_label", "label": "Bouton (optionnel)" },
+    { "type": "url", "id": "button_link", "label": "Lien du bouton" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:sections.all.colors.label", "default": "scheme-1" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 160, "step": 8, "unit": "px", "label": "Marge haute", "default": 96 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 160, "step": 8, "unit": "px", "label": "Marge basse", "default": 96 }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Étape",
+      "settings": [
+        { "type": "video", "id": "video", "label": "Vidéo courte (prioritaire)", "info": "MP4 vertical, < 10 s, sans son. Lecture en boucle, muette." },
+        { "type": "image_picker", "id": "image", "label": "Image (si pas de vidéo)" },
+        { "type": "text", "id": "title", "label": "Titre", "default": "Choisissez votre niveau de résistance." },
+        { "type": "richtext", "id": "text", "label": "Texte" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "SP · Comment utiliser",
+      "blocks": [
+        { "type": "step", "settings": { "title": "Choisissez votre niveau de résistance.", "text": "<p>Commencez par la bande la plus souple pour apprendre le geste.</p>" } },
+        { "type": "step", "settings": { "title": "Sélectionnez votre exercice.", "text": "<p>Bras, jambes ou gainage : suivez les mouvements présentés dans le guide.</p>" } },
+        { "type": "step", "settings": { "title": "Progressez à votre rythme.", "text": "<p>Changez de bande lorsque le mouvement devient trop facile.</p>" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

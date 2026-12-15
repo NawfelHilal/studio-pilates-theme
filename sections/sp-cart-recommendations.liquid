@@ -1,0 +1,43 @@
+{%- comment -%}
+  Rendu via la Section Rendering API (intent=complementary) pour le panier latéral.
+  Les produits complémentaires se définissent dans l'app « Search & Discovery ».
+  Ajout uniquement sur action du client : jamais d'ajout automatique.
+{%- endcomment -%}
+<div data-sp-cart-recos-inner>
+  {%- if recommendations.performed? and recommendations.products_count > 0 -%}
+    <div class="sp-cart-recos">
+      <p class="sp-cart-recos__title">Pour compléter votre pratique</p>
+      <ul class="sp-cart-recos__list" role="list">
+        {%- for reco in recommendations.products limit: 3 -%}
+          {%- assign v = reco.selected_or_first_available_variant -%}
+          <li class="sp-cart-recos__item">
+            {%- if reco.featured_image -%}
+              {{ reco.featured_image | image_url: width: 160 | image_tag: loading: 'lazy', width: 64, height: 64, alt: reco.featured_image.alt | default: reco.title }}
+            {%- else -%}
+              <span></span>
+            {%- endif -%}
+            <div>
+              <a href="{{ reco.url }}">{{ reco.title | escape }}</a>
+              <div class="caption">{{ v.price | money }}</div>
+            </div>
+            {%- if v.available and reco.has_only_default_variant -%}
+              {%- form 'product', reco -%}
+                <input type="hidden" name="id" value="{{ v.id }}">
+                <button type="submit" class="button button--secondary" aria-label="Ajouter {{ reco.title | escape }} au panier">Ajouter</button>
+              {%- endform -%}
+            {%- else -%}
+              <a class="button button--secondary" href="{{ reco.url }}">Voir</a>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "SP · Recos panier",
+  "settings": []
+}
+{% endschema %}
