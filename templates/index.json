@@ -176,7 +176,7 @@
             "intensity": 1,
             "title": "Résistance légère",
             "text": "<p>Découverte et mouvements doux.</p>",
-            "image": "shopify://shop_images/Bandes_de_resistance_en_tissu_et_pochette_en_mesh-5.png"
+            "image": "shopify://shop_images/Image_ChatGPT_15_dec._2026_20_31_38-3.png"
           }
         },
         "level_2": {
@@ -187,7 +187,7 @@
             "intensity": 2,
             "title": "Résistance intermédiaire",
             "text": "<p>Progression et exercices variés.</p>",
-            "image": "shopify://shop_images/Bandes_de_resistance_colorees_et_pochette_en_mesh-4.png"
+            "image": "shopify://shop_images/Image_ChatGPT_15_dec._2026_20_31_40-4.png"
           }
         },
         "level_3": {
@@ -198,7 +198,7 @@
             "intensity": 3,
             "title": "Résistance forte",
             "text": "<p>Exercices plus exigeants.</p>",
-            "image": "shopify://shop_images/Poche_noire_et_bandes_de_resistance_pastel-3.png"
+            "image": "shopify://shop_images/Image_ChatGPT_15_dec._2026_20_31_48-5.png"
           }
         }
       },
@@ -232,7 +232,7 @@
           "settings": {
             "title": "Créez votre routine à domicile.",
             "text": "<p>Quelques minutes suffisent pour installer un rituel, dans votre salon comme dans votre chambre.</p>",
-            "image": "shopify://shop_images/Bandes_de_resistance_pastel_en_studio-2.png"
+            "image": "shopify://shop_images/Image_ChatGPT_15_dec._2026_20_31_49-6.png"
           }
         },
         "benefit_3": {
@@ -240,7 +240,7 @@
           "settings": {
             "title": "Emportez votre pratique partout.",
             "text": "<p>Le sac de rangement glisse dans une valise ou un sac de sport.</p>",
-            "image": "shopify://shop_images/Bandes_de_resistance_aux_tons_naturels-1.png"
+            "image": "shopify://shop_images/Image_ChatGPT_15_dec._2026_20_31_50-7.png"
           }
         },
         "benefit_4": {
@@ -290,7 +290,7 @@
           "settings": {
             "title": "Progressez à votre rythme.",
             "text": "<p>Changez de bande lorsque le mouvement devient trop facile.</p>",
-            "image": "shopify://shop_images/Entrainement_avec_bandes_de_resistance_a_domicile.png"
+            "image": "shopify://shop_images/Image_ChatGPT_15_dec._2026_20_31_51-8.png"
           }
         }
       },
@@ -344,7 +344,8 @@
         "delivery_note": "<p>Le guide numérique est envoyé par e-mail après votre commande.</p>",
         "color_scheme": "scheme-4",
         "padding_top": 96,
-        "padding_bottom": 96
+        "padding_bottom": 96,
+        "image": "shopify://shop_images/Guide_Pilates_aux_bandes_elastiques.png"
       }
     },
     "lifestyle": {
@@ -355,7 +356,7 @@
           "settings": {
             "caption": "Pilates à domicile",
             "show_caption": false,
-            "image": "shopify://shop_images/Entrainement_avec_bandes_de_resistance_a_domicile.png"
+            "image": "shopify://shop_images/Image_ChatGPT_15_dec._2026_20_31_52-9.png"
           }
         },
         "image_2": {
@@ -363,7 +364,7 @@
           "settings": {
             "caption": "Routine matinale",
             "show_caption": false,
-            "image": "shopify://shop_images/Bandes_de_resistance_pastel_en_studio-2.png"
+            "image": "shopify://shop_images/Image_ChatGPT_15_dec._2026_20_31_53-10.png"
           }
         },
         "image_3": {
@@ -371,7 +372,7 @@
           "settings": {
             "caption": "Les bandes de résistance",
             "show_caption": false,
-            "image": "shopify://shop_images/Bandes_de_resistance_en_tissu_et_pochette_en_mesh-5.png"
+            "image": "shopify://shop_images/Serenite_yoga_et_accessoires_bien-etre.png"
           }
         },
         "image_4": {
@@ -379,7 +380,7 @@
           "settings": {
             "caption": "Un intérieur lumineux",
             "show_caption": false,
-            "image": "shopify://shop_images/Bandes_de_resistance_aux_tons_naturels-1.png"
+            "image": "shopify://shop_images/Entrainement_avec_bandes_de_resistance_a_domicile.png"
           }
         },
         "image_5": {
@@ -387,7 +388,7 @@
           "settings": {
             "caption": "Le sac de rangement",
             "show_caption": false,
-            "image": "shopify://shop_images/Entrainement_maison_avec_bandes_elastiques-6.png"
+            "image": "shopify://shop_images/Bandes_de_resistance_aux_tons_naturels-1.png"
           }
         },
         "image_6": {

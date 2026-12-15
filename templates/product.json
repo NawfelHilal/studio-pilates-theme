@@ -181,7 +181,7 @@
         "s3": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/Entrainement_avec_bandes_de_resistance_a_domicile.png",
+            "image": "shopify://shop_images/Image_ChatGPT_15_dec._2026_20_31_51-8.png",
             "title": "Progressez à votre rythme.",
             "text": "<p>Changez de bande lorsque le mouvement devient trop facile.</p>"
           }
