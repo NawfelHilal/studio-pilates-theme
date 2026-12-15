@@ -1,0 +1,26 @@
+{% comment %}
+  Image responsive ou placeholder clairement identifié.
+  Accepts:
+  - image: image object (optional)
+  - placeholder: nom du placeholder Shopify (ex. 'lifestyle-1')
+  - label: libellé visible du placeholder (ex. 'Visuel à fournir — hero desktop')
+  - sizes: attribut sizes
+  - eager: true pour l'image LCP (hero)
+  - alt: texte alternatif de secours
+  - class: classe additionnelle
+{% endcomment %}
+{%- liquid
+  assign widths = '375, 550, 750, 1100, 1500, 1780, 2000'
+  assign sizes_attr = sizes | default: '100vw'
+-%}
+{%- if image != blank -%}
+  {%- assign alt_text = image.alt | default: alt | escape -%}
+  {%- if eager -%}
+    {{ image | image_url: width: 2000 | image_tag: widths: widths, sizes: sizes_attr, alt: alt_text, class: class, fetchpriority: 'high', loading: 'eager' }}
+  {%- else -%}
+    {{ image | image_url: width: 2000 | image_tag: widths: widths, sizes: sizes_attr, alt: alt_text, class: class, loading: 'lazy' }}
+  {%- endif -%}
+{%- else -%}
+  {{ placeholder | default: 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+  {%- if label != blank -%}<span class="sp-placeholder-label">{{ label }}</span>{%- endif -%}
+{%- endif -%}

@@ -1,0 +1,499 @@
+{
+  "sections": {
+    "hero": {
+      "type": "sp-hero",
+      "settings": {
+        "overlay": 35,
+        "height_desktop": 86,
+        "height_mobile": 78,
+        "alignment": "left",
+        "vertical": "bottom",
+        "eyebrow": "Pilates à domicile",
+        "title": "Votre studio de Pilates, à la maison.",
+        "heading_size": "h0",
+        "subtitle": "<p>Découvrez une nouvelle façon de bouger, à votre rythme, avec nos essentiels de Pilates.</p>",
+        "button_label_1": "Découvrir le kit",
+        "button_label_2": "Explorer la méthode",
+        "color_scheme": "scheme-3",
+        "button_link_1": "shopify://products/kit-pilates-essentiel",
+        "button_link_2": "shopify://pages/notre-methode"
+      }
+    },
+    "trust": {
+      "type": "sp-trust",
+      "settings": {
+        "heading": "Nos engagements",
+        "color_scheme": "scheme-1",
+        "padding_top": 48,
+        "padding_bottom": 48
+      },
+      "blocks": {
+        "item_1": {
+          "type": "item",
+          "settings": {
+            "icon": "levels",
+            "title": "3 niveaux de résistance"
+          }
+        },
+        "item_2": {
+          "type": "item",
+          "settings": {
+            "icon": "adapt",
+            "title": "Adapté à différents niveaux de pratique"
+          }
+        },
+        "item_3": {
+          "type": "item",
+          "settings": {
+            "icon": "bag",
+            "title": "Facile à transporter"
+          }
+        },
+        "item_4": {
+          "type": "item",
+          "settings": {
+            "icon": "lock",
+            "title": "Paiement sécurisé"
+          }
+        }
+      },
+      "block_order": [
+        "item_1",
+        "item_2",
+        "item_3",
+        "item_4"
+      ]
+    },
+    "featured": {
+      "type": "featured-product",
+      "blocks": {
+        "eyebrow": {
+          "type": "text",
+          "settings": {
+            "text": "Notre essentiel",
+            "text_style": "uppercase"
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {
+            "heading_size": "h1"
+          }
+        },
+        "price": {
+          "type": "price"
+        },
+        "short": {
+          "type": "text",
+          "settings": {
+            "text": "Trois niveaux de résistance pour accompagner vos mouvements et construire une routine qui vous ressemble, à la maison comme en déplacement.",
+            "text_style": "body"
+          }
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "swatch",
+            "swatch_shape": "circle"
+          }
+        },
+        "quantity": {
+          "type": "quantity_selector"
+        },
+        "buy": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true,
+            "show_gift_card_recipient": false
+          }
+        },
+        "kit": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "<p class=\"caption-large\" style=\"margin:1.6rem 0 .8rem;letter-spacing:.1em;text-transform:uppercase\">Contenu du kit</p><ul class=\"sp-kit-list\"><li>3 bandes de résistance — légère, intermédiaire, forte</li><li>1 sac de rangement</li></ul>"
+          }
+        },
+        "icons": {
+          "type": "icon-with-text",
+          "settings": {
+            "layout": "vertical",
+            "icon_1": "truck",
+            "heading_1": "Livraison suivie en France",
+            "icon_2": "return",
+            "heading_2": "Retour sous 14 jours",
+            "icon_3": "lock",
+            "heading_3": "Paiement sécurisé"
+          }
+        }
+      },
+      "block_order": [
+        "eyebrow",
+        "title",
+        "price",
+        "short",
+        "variant_picker",
+        "quantity",
+        "buy",
+        "kit",
+        "icons"
+      ],
+      "settings": {
+        "product": "kit-pilates-essentiel",
+        "color_scheme": "scheme-2",
+        "secondary_background": false,
+        "media_size": "large",
+        "constrain_to_viewport": true,
+        "media_fit": "cover",
+        "media_position": "left",
+        "image_zoom": "lightbox",
+        "hide_variants": true,
+        "enable_video_looping": true,
+        "padding_top": 96,
+        "padding_bottom": 96
+      }
+    },
+    "levels": {
+      "type": "sp-resistance-levels",
+      "settings": {
+        "eyebrow": "Le kit",
+        "heading": "Trois niveaux de résistance",
+        "text": "<p>Une bande pour chaque étape de votre pratique.</p>",
+        "color_scheme": "scheme-2",
+        "padding_top": 96,
+        "padding_bottom": 96
+      },
+      "blocks": {
+        "level_1": {
+          "type": "level",
+          "settings": {
+            "label": "Niveau 1",
+            "dot_color": "#E5CFC5",
+            "intensity": 1,
+            "title": "Résistance légère",
+            "text": "<p>Découverte et mouvements doux.</p>"
+          }
+        },
+        "level_2": {
+          "type": "level",
+          "settings": {
+            "label": "Niveau 2",
+            "dot_color": "#A7B39F",
+            "intensity": 2,
+            "title": "Résistance intermédiaire",
+            "text": "<p>Progression et exercices variés.</p>"
+          }
+        },
+        "level_3": {
+          "type": "level",
+          "settings": {
+            "label": "Niveau 3",
+            "dot_color": "#B69B87",
+            "intensity": 3,
+            "title": "Résistance forte",
+            "text": "<p>Exercices plus exigeants.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "level_1",
+        "level_2",
+        "level_3"
+      ]
+    },
+    "benefits": {
+      "type": "sp-benefits",
+      "settings": {
+        "eyebrow": "Au quotidien",
+        "heading": "Une pratique qui s'adapte à vous",
+        "color_scheme": "scheme-1",
+        "padding_top": 96,
+        "padding_bottom": 96
+      },
+      "blocks": {
+        "benefit_1": {
+          "type": "benefit",
+          "settings": {
+            "title": "Bougez à votre rythme.",
+            "text": "<p>Choisissez l'intensité qui vous convient et ajustez-la au fil des séances.</p>"
+          }
+        },
+        "benefit_2": {
+          "type": "benefit",
+          "settings": {
+            "title": "Créez votre routine à domicile.",
+            "text": "<p>Quelques minutes suffisent pour installer un rituel, dans votre salon comme dans votre chambre.</p>"
+          }
+        },
+        "benefit_3": {
+          "type": "benefit",
+          "settings": {
+            "title": "Emportez votre pratique partout.",
+            "text": "<p>Le sac de rangement glisse dans une valise ou un sac de sport.</p>"
+          }
+        },
+        "benefit_4": {
+          "type": "benefit",
+          "settings": {
+            "title": "Variez vos exercices.",
+            "text": "<p>Bras, jambes, posture, gainage : alternez les mouvements selon vos envies.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "benefit_1",
+        "benefit_2",
+        "benefit_3",
+        "benefit_4"
+      ]
+    },
+    "howto": {
+      "type": "sp-how-to",
+      "settings": {
+        "eyebrow": "Mode d'emploi",
+        "heading": "Comment utiliser le kit",
+        "color_scheme": "scheme-2",
+        "padding_top": 96,
+        "padding_bottom": 96,
+        "button_label": "Voir la méthode",
+        "button_link": "shopify://pages/notre-methode"
+      },
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "Choisissez votre niveau de résistance.",
+            "text": "<p>Commencez par la bande la plus souple pour apprendre le geste.</p>"
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "Sélectionnez votre exercice.",
+            "text": "<p>Bras, jambes ou gainage : suivez les mouvements présentés dans le guide.</p>"
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "Progressez à votre rythme.",
+            "text": "<p>Changez de bande lorsque le mouvement devient trop facile.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3"
+      ]
+    },
+    "guide": {
+      "type": "sp-guide",
+      "settings": {
+        "is_available": false,
+        "eyebrow": "Offert avec le kit",
+        "heading": "Votre routine commence ici.",
+        "text": "<p>Découvrez des exercices accessibles pour intégrer progressivement le Pilates à votre quotidien.</p>",
+        "delivery_note": "<p>Le guide numérique est envoyé par e-mail après votre commande.</p>",
+        "color_scheme": "scheme-4",
+        "padding_top": 96,
+        "padding_bottom": 96
+      },
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "text": "Exercices expliqués pas à pas"
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "text": "Conseils pour choisir sa résistance"
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "text": "Idées de routines courtes"
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3"
+      ]
+    },
+    "lifestyle": {
+      "type": "sp-lifestyle",
+      "settings": {
+        "eyebrow": "Inspiration",
+        "heading": "Le bien-être, au quotidien",
+        "color_scheme": "scheme-1",
+        "padding_top": 96,
+        "padding_bottom": 96
+      },
+      "blocks": {
+        "image_1": {
+          "type": "image",
+          "settings": {
+            "caption": "Pilates à domicile",
+            "show_caption": false
+          }
+        },
+        "image_2": {
+          "type": "image",
+          "settings": {
+            "caption": "Routine matinale",
+            "show_caption": false
+          }
+        },
+        "image_3": {
+          "type": "image",
+          "settings": {
+            "caption": "Les bandes de résistance",
+            "show_caption": false
+          }
+        },
+        "image_4": {
+          "type": "image",
+          "settings": {
+            "caption": "Un intérieur lumineux",
+            "show_caption": false
+          }
+        },
+        "image_5": {
+          "type": "image",
+          "settings": {
+            "caption": "Le sac de rangement",
+            "show_caption": false
+          }
+        },
+        "image_6": {
+          "type": "image",
+          "settings": {
+            "caption": "Le bien-être au quotidien",
+            "show_caption": false
+          }
+        }
+      },
+      "block_order": [
+        "image_1",
+        "image_2",
+        "image_3",
+        "image_4",
+        "image_5",
+        "image_6"
+      ]
+    },
+    "reviews": {
+      "type": "sp-reviews",
+      "settings": {
+        "enabled": false,
+        "heading": "Elles en parlent",
+        "color_scheme": "scheme-1",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "faq": {
+      "type": "sp-faq",
+      "settings": {
+        "eyebrow": "Questions fréquentes",
+        "heading": "Tout savoir sur le kit",
+        "as_h1": false,
+        "schema_markup": false,
+        "color_scheme": "scheme-1",
+        "padding_top": 96,
+        "padding_bottom": 96
+      },
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "Que contient le kit ?",
+            "answer": "<p>3 bandes de résistance de niveaux différents et 1 sac de rangement. [À CONFIRMER : matière, dimensions et couleurs selon la fiche fournisseur]</p>"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "À qui s'adresse ce kit ?",
+            "answer": "<p>Aux personnes qui souhaitent pratiquer le Pilates ou des exercices doux à la maison, de la découverte à une pratique plus régulière. En cas de doute sur votre condition physique, demandez l'avis d'un professionnel de santé.</p>"
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "Comment choisir ma résistance ?",
+            "answer": "<p>Commencez avec la bande légère pour apprendre le geste, puis passez à la bande intermédiaire ou forte lorsque le mouvement devient facile.</p>"
+          }
+        },
+        "question_4": {
+          "type": "question",
+          "settings": {
+            "question": "Comment entretenir les bandes ?",
+            "answer": "<p>[À CONFIRMER avec le fournisseur selon la matière : nettoyage, séchage, stockage à l'abri du soleil et de la chaleur.]</p>"
+          }
+        },
+        "question_5": {
+          "type": "question",
+          "settings": {
+            "question": "Quels sont les délais de livraison ?",
+            "answer": "<p>[À COMPLÉTER : délai de préparation + délai de transport réels, transporteur, zones desservies.]</p>"
+          }
+        },
+        "question_6": {
+          "type": "question",
+          "settings": {
+            "question": "Comment retourner ma commande ?",
+            "answer": "<p>Vous disposez d'un délai légal de rétractation de 14 jours à compter de la réception. [À COMPLÉTER : adresse de retour, frais de retour, procédure.] Consultez notre politique de retour.</p>"
+          }
+        },
+        "question_7": {
+          "type": "question",
+          "settings": {
+            "question": "Comment recevoir mon guide numérique ?",
+            "answer": "<p>[À COMPLÉTER lorsque le guide sera disponible : mode d'envoi (e-mail, lien de téléchargement) et délai.]</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3",
+        "question_4",
+        "question_5",
+        "question_6",
+        "question_7"
+      ]
+    },
+    "newsletter": {
+      "type": "sp-newsletter",
+      "settings": {
+        "eyebrow": "Newsletter",
+        "heading": "Faites de votre bien-être une habitude.",
+        "text": "<p>Conseils, routines et nouveautés, une fois de temps en temps.</p>",
+        "button_label": "S'inscrire",
+        "success": "Merci, votre inscription est confirmée.",
+        "consent": "<p>En vous inscrivant, vous acceptez de recevoir nos e-mails marketing. Vous pouvez vous désinscrire à tout moment via le lien présent dans chaque e-mail. Voir notre <a href=\"/policies/privacy-policy\">politique de confidentialité</a>.</p>",
+        "color_scheme": "scheme-2",
+        "padding_top": 96,
+        "padding_bottom": 96
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "trust",
+    "featured",
+    "levels",
+    "benefits",
+    "howto",
+    "guide",
+    "lifestyle",
+    "reviews",
+    "faq",
+    "newsletter"
+  ]
+}

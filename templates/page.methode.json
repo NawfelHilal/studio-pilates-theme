@@ -1,0 +1,149 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "padding_top": 64,
+        "padding_bottom": 24
+      }
+    },
+    "levels": {
+      "type": "sp-resistance-levels",
+      "settings": {
+        "eyebrow": "Le kit",
+        "heading": "Trois niveaux de résistance",
+        "text": "<p>Une bande pour chaque étape de votre pratique.</p>",
+        "color_scheme": "scheme-1",
+        "padding_top": 96,
+        "padding_bottom": 96
+      },
+      "blocks": {
+        "level_1": {
+          "type": "level",
+          "settings": {
+            "label": "Niveau 1",
+            "dot_color": "#E5CFC5",
+            "intensity": 1,
+            "title": "Résistance légère",
+            "text": "<p>Découverte et mouvements doux.</p>"
+          }
+        },
+        "level_2": {
+          "type": "level",
+          "settings": {
+            "label": "Niveau 2",
+            "dot_color": "#A7B39F",
+            "intensity": 2,
+            "title": "Résistance intermédiaire",
+            "text": "<p>Progression et exercices variés.</p>"
+          }
+        },
+        "level_3": {
+          "type": "level",
+          "settings": {
+            "label": "Niveau 3",
+            "dot_color": "#B69B87",
+            "intensity": 3,
+            "title": "Résistance forte",
+            "text": "<p>Exercices plus exigeants.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "level_1",
+        "level_2",
+        "level_3"
+      ]
+    },
+    "howto": {
+      "type": "sp-how-to",
+      "settings": {
+        "eyebrow": "Mode d'emploi",
+        "heading": "Comment utiliser le kit",
+        "color_scheme": "scheme-2",
+        "padding_top": 96,
+        "padding_bottom": 96
+      },
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "Choisissez votre niveau de résistance.",
+            "text": "<p>Commencez par la bande la plus souple pour apprendre le geste.</p>"
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "Sélectionnez votre exercice.",
+            "text": "<p>Bras, jambes ou gainage : suivez les mouvements présentés dans le guide.</p>"
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "Progressez à votre rythme.",
+            "text": "<p>Changez de bande lorsque le mouvement devient trop facile.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3"
+      ]
+    },
+    "benefits": {
+      "type": "sp-benefits",
+      "settings": {
+        "eyebrow": "Au quotidien",
+        "heading": "Une pratique qui s'adapte à vous",
+        "color_scheme": "scheme-1",
+        "padding_top": 96,
+        "padding_bottom": 96
+      },
+      "blocks": {
+        "benefit_1": {
+          "type": "benefit",
+          "settings": {
+            "title": "Bougez à votre rythme.",
+            "text": "<p>Choisissez l'intensité qui vous convient et ajustez-la au fil des séances.</p>"
+          }
+        },
+        "benefit_2": {
+          "type": "benefit",
+          "settings": {
+            "title": "Créez votre routine à domicile.",
+            "text": "<p>Quelques minutes suffisent pour installer un rituel, dans votre salon comme dans votre chambre.</p>"
+          }
+        },
+        "benefit_3": {
+          "type": "benefit",
+          "settings": {
+            "title": "Emportez votre pratique partout.",
+            "text": "<p>Le sac de rangement glisse dans une valise ou un sac de sport.</p>"
+          }
+        },
+        "benefit_4": {
+          "type": "benefit",
+          "settings": {
+            "title": "Variez vos exercices.",
+            "text": "<p>Bras, jambes, posture, gainage : alternez les mouvements selon vos envies.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "benefit_1",
+        "benefit_2",
+        "benefit_3",
+        "benefit_4"
+      ]
+    }
+  },
+  "order": [
+    "main",
+    "levels",
+    "howto",
+    "benefits"
+  ]
+}

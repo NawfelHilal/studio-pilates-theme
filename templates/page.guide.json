@@ -1,0 +1,107 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "padding_top": 64,
+        "padding_bottom": 24
+      }
+    },
+    "guide": {
+      "type": "sp-guide",
+      "settings": {
+        "is_available": false,
+        "eyebrow": "Offert avec le kit",
+        "heading": "Votre routine commence ici.",
+        "text": "<p>Découvrez des exercices accessibles pour intégrer progressivement le Pilates à votre quotidien.</p>",
+        "delivery_note": "<p>Le guide numérique est envoyé par e-mail après votre commande.</p>",
+        "color_scheme": "scheme-4",
+        "padding_top": 96,
+        "padding_bottom": 96
+      },
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "text": "Exercices expliqués pas à pas"
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "text": "Conseils pour choisir sa résistance"
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "text": "Idées de routines courtes"
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3"
+      ]
+    },
+    "howto": {
+      "type": "sp-how-to",
+      "settings": {
+        "eyebrow": "Mode d'emploi",
+        "heading": "Comment utiliser le kit",
+        "color_scheme": "scheme-1",
+        "padding_top": 96,
+        "padding_bottom": 96
+      },
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "Choisissez votre niveau de résistance.",
+            "text": "<p>Commencez par la bande la plus souple pour apprendre le geste.</p>"
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "Sélectionnez votre exercice.",
+            "text": "<p>Bras, jambes ou gainage : suivez les mouvements présentés dans le guide.</p>"
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "Progressez à votre rythme.",
+            "text": "<p>Changez de bande lorsque le mouvement devient trop facile.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3"
+      ]
+    },
+    "newsletter": {
+      "type": "sp-newsletter",
+      "settings": {
+        "eyebrow": "Newsletter",
+        "heading": "Faites de votre bien-être une habitude.",
+        "text": "<p>Conseils, routines et nouveautés, une fois de temps en temps.</p>",
+        "button_label": "S'inscrire",
+        "success": "Merci, votre inscription est confirmée.",
+        "consent": "<p>En vous inscrivant, vous acceptez de recevoir nos e-mails marketing. Vous pouvez vous désinscrire à tout moment via le lien présent dans chaque e-mail. Voir notre <a href=\"/policies/privacy-policy\">politique de confidentialité</a>.</p>",
+        "color_scheme": "scheme-2",
+        "padding_top": 96,
+        "padding_bottom": 96
+      }
+    }
+  },
+  "order": [
+    "main",
+    "guide",
+    "howto",
+    "newsletter"
+  ]
+}
