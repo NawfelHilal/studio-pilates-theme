@@ -229,3 +229,13 @@ h1, h2, .h0, .h1, .h2 { letter-spacing: -0.01em; }
 @media screen and (max-width: 749px) {
   .sp-hero--mobile-top .sp-hero__content { align-self: start; padding-top: 3.2rem; }
 }
+.sp-hero { grid-template-columns: minmax(0, 1fr); }
+.sp-hero__content { min-width: 0; max-width: 100%; }
+.sp-hero__inner { max-width: 46rem; }
+.sp-hero__title { overflow-wrap: break-word; }
+@media screen and (max-width: 749px) {
+  .sp-hero__title { font-size: clamp(3.4rem, 10vw, 4.6rem); line-height: 1.05; }
+  .sp-hero .sp-lead { font-size: 1.5rem; }
+}
+.sp-hero__content { padding-inline: 1.5rem; margin-inline: auto; max-width: var(--page-width); }
+@media screen and (min-width: 750px) { .sp-hero__content { padding-inline: 5rem; } }
