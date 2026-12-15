@@ -27,7 +27,8 @@
         "button_link_2": "shopify://pages/notre-methode",
         "color_scheme": "scheme-1",
         "image_desktop": "shopify://shop_images/Image_ChatGPT_15_dec._2026_20_31_36-1.png",
-        "image_mobile": "shopify://shop_images/Image_ChatGPT_15_dec._2026_20_31_37-2.png"
+        "image_mobile": "shopify://shop_images/Image_ChatGPT_15_dec._2026_20_31_37-2.png",
+        "mobile_vertical": "top"
       }
     },
     "trust": {

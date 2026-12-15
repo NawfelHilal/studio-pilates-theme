@@ -6,7 +6,7 @@
   assign overlay = section.settings.overlay | divided_by: 100.0
 -%}
 <section
-  class="sp-hero color-{{ section.settings.color_scheme }} sp-hero--align-{{ section.settings.alignment }}{% if has_mobile %} sp-hero--has-mobile{% endif %}{% if section.settings.vertical == 'center' %} sp-hero--center{% endif %}"
+  class="sp-hero color-{{ section.settings.color_scheme }} sp-hero--align-{{ section.settings.alignment }}{% if has_mobile %} sp-hero--has-mobile{% endif %}{% if section.settings.vertical == 'center' %} sp-hero--center{% endif %}{% if section.settings.mobile_vertical == 'top' %} sp-hero--mobile-top{% endif %}"
   style="--sp-overlay: {{ overlay }}; --sp-hero-h: {{ section.settings.height_desktop }}vh; --sp-hero-h-mobile: {{ section.settings.height_mobile }}svh;"
   aria-labelledby="SpHeroTitle-{{ section.id }}"
 >
@@ -74,6 +74,7 @@
     { "type": "range", "id": "height_mobile", "min": 50, "max": 100, "step": 2, "unit": "%", "label": "Hauteur mobile (% écran)", "default": 78 },
     { "type": "select", "id": "alignment", "label": "Alignement", "options": [ { "value": "left", "label": "Gauche" }, { "value": "center", "label": "Centré" } ], "default": "left" },
     { "type": "select", "id": "vertical", "label": "Position verticale (desktop)", "options": [ { "value": "bottom", "label": "Bas" }, { "value": "center", "label": "Centre" } ], "default": "bottom" },
+    { "type": "select", "id": "mobile_vertical", "label": "Position du texte (mobile)", "options": [ { "value": "bottom", "label": "Bas" }, { "value": "top", "label": "Haut" } ], "default": "bottom" },
     { "type": "text", "id": "eyebrow", "label": "Sur-titre", "default": "Pilates à domicile" },
     { "type": "text", "id": "title", "label": "Titre (H1)", "default": "Votre studio de Pilates, à la maison." },
     { "type": "select", "id": "heading_size", "label": "Taille du titre", "options": [ { "value": "h1", "label": "Moyen" }, { "value": "h0", "label": "Grand" }, { "value": "hxl", "label": "Très grand" } ], "default": "h0" },

@@ -223,3 +223,9 @@ h1, h2, .h0, .h1, .h2 { letter-spacing: -0.01em; }
   *, *::before, *::after { scroll-behavior: auto !important; }
   .sp-sticky-atc, .sp-faq__icon::after { transition: none; }
 }
+
+/* Hero : le conteneur occupe toute la largeur (sinon margin:auto le centre dans la grille) */
+.sp-hero__content { width: 100%; }
+@media screen and (max-width: 749px) {
+  .sp-hero--mobile-top .sp-hero__content { align-self: start; padding-top: 3.2rem; }
+}
