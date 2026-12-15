@@ -12,7 +12,7 @@
     "hero": {
       "type": "sp-hero",
       "settings": {
-        "overlay": 25,
+        "overlay": 0,
         "height_desktop": 86,
         "height_mobile": 78,
         "alignment": "left",
@@ -25,9 +25,9 @@
         "button_link_1": "shopify://products/kit-pilates-essentiel",
         "button_label_2": "Explorer la méthode",
         "button_link_2": "shopify://pages/notre-methode",
-        "color_scheme": "scheme-3",
-        "image_desktop": "shopify://shop_images/Entrainement_avec_bandes_de_resistance_a_domicile.png",
-        "image_mobile": "shopify://shop_images/Entrainement_maison_avec_bandes_elastiques-6.png"
+        "color_scheme": "scheme-1",
+        "image_desktop": "shopify://shop_images/Image_ChatGPT_15_dec._2026_20_31_36-1.png",
+        "image_mobile": "shopify://shop_images/Image_ChatGPT_15_dec._2026_20_31_37-2.png"
       }
     },
     "trust": {
